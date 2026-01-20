@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>حساب الموزونة</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f0f2f5;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+    .container {
+      background-color: #fff;
+      padding: 30px 40px;
+      border-radius: 15px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+      text-align: center;
+      width: 320px;
+    }
+    h1 {
+      margin-bottom: 5px;
+      font-size: 28px;
+    }
+    .note {
+      font-size: 14px;
+      color: #555;
+      margin-bottom: 25px;
+    }
+    input[type="number"] {
+      width: 100%;
+      padding: 10px;
+      margin-bottom: 15px;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+      font-size: 16px;
+      box-sizing: border-box;
+    }
+    button {
+      width: 100%;
+      padding: 12px;
+      background-color: #007bff;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      font-size: 16px;
+      cursor: pointer;
+      transition: background-color 0.3s;
+    }
+    button:hover {
+      background-color: #0056b3;
+    }
+    .result {
+      margin-top: 20px;
+      font-size: 18px;
+      font-weight: bold;
+      padding: 12px;
+      border-radius: 8px;
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <h1>حساب الموزونة</h1>
+  <div class="note">⚠️ إصدار تجريبي فقط</div>
+
+  <input type="number" id="secondary" placeholder="درجة الثانوية (30%)" min="0" max="100">
+  <input type="number" id="qudrat" placeholder="درجة القدرات (30%)" min="0" max="100">
+  <input type="number" id="tahseeli" placeholder="درجة التحصيلي (40%)" min="0" max="100">
+
+  <button onclick="calculateWeighted()">احسب الموزونة</button>
+
+  <div id="result" class="result"></div>
+</div>
+
+<script>
+  function calculateWeighted() {
+    const secondary = parseFloat(document.getElementById('secondary').value) || 0;
+    const qudrat = parseFloat(document.getElementById('qudrat').value) || 0;
+    const tahseeli = parseFloat(document.getElementById('tahseeli').value) || 0;
+
+    const weighted = (secondary * 0.3) + (qudrat * 0.3) + (tahseeli * 0.4);
+    const resultDiv = document.getElementById('result');
+
+    let message = '';
+    let color = '';
+
+    if (weighted >= 90) {
+      message = '🌟 ممتاز، وفقك الله وسدد خطاك';
+      color = '#4caf50';
+    } else if (weighted >= 85) {
+      message = '🟢 ممتاز يا بطل';
+      color = '#4caf50';
+    } else if (weighted >= 75) {
+      message = '🟠 ممتاز';
+      color = '#ff9800';
+    } else if (weighted >= 60) {
+      message = '🔴 شد حيلك وحاول ترفع درجاتك';
+      color = '#f44336';
+    } else {
+      message = '⚫ ضعف النتائج، حاول أقوى المرات الجاية';
+      color = '#555';
+    }
+
+    resultDiv.style.backgroundColor = color + '33'; // شفافية خفيفة للخلفية
+    resultDiv.style.color = color;
+    resultDiv.innerHTML = الموزونة: ${weighted.toFixed(2)}<br>${message};
+  }
+</script>
+
+</body>
+</html>
